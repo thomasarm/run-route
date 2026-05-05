@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Run Route</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<div id="screenHome" class="screen">
+  <div class="home-content">
+    <h1 class="home-title">RUN ROUTE</h1>
+    <p class="home-subtitle">Crée ton parcours parfait</p>
+    <button id="homeStartBtn">Démarrer</button>
+    <button id="homeSavedBtn">Mes tracés</button>
+  </div>
+</div>
+
+<div id="screenCreate" class="screen screen-hidden">
+  <div id="controls">
+    <button id="startBtn">Départ</button>
+    <button id="endBtn">Arrivée</button>
+
+    <input
+      id="targetDistance"
+      type="number"
+      step="0.1"
+      placeholder="Distance km"
+      style="width: 100px;"
+    />
+
+    <button id="detourBtn">Générer détour</button>
+    <button id="resetBtn">Réinitialiser</button>
+    <button id="exportGpxBtn">Exporter GPX</button>
+    <button id="saveRouteBtn">Enregistrer parcours</button>
+    <button id="savedRoutesBtn">Mes parcours</button>
+    <button id="startRunBtn">Lancer</button>
+    <button id="stepBaseContinueBtn" class="hidden-control">Continuer</button>
+    <button id="stepDistanceContinueBtn" class="hidden-control">Continuer distance</button>
+
+    <span id="status">Recherche de ta position...</span>
+  </div>
+
+  <div id="map"></div>
+
+  <div id="createBottomPanel" class="create-bottom-panel">
+    <p id="createBottomPanelText">Sélectionner le point de départ</p>
+    <p id="createBottomPanelSubtext" class="hidden-control"></p>
+    <button id="stepStartOkBtn">Valider</button>
+    <button id="stepEndOkBtn" class="hidden-control">Valider</button>
+    <div id="distanceBottomGroup" class="hidden-control">
+      <p id="distanceBottomInfo"></p>
+      <input id="targetDistanceBottom" type="number" step="0.1" placeholder="Distance km" />
+      <button id="stepDistanceBottomOkBtn">Valider</button>
+    </div>
+    <div id="requiredBottomGroup" class="hidden-control">
+      <button id="requiredPointBtn">Ajouter un point</button>
+      <button id="clearRequiredPointsBtn">Effacer les points</button>
+      <button id="stepGenerateBtn">Générer</button>
+    </div>
+    <div id="resultsBottomGroup" class="hidden-control">
+      <div id="resultsRoutesList"></div>
+      <button id="resultsValidateBtn">Valider ce tracé</button>
+    </div>
+    <div id="resultsActionsGroup" class="hidden-control">
+      <button id="resultsSaveBtn">Enregistrer</button>
+      <button id="resultsRunBtn">Lancer</button>
+      <button id="resultsExportBtn">Exporter GPX</button>
+    </div>
+  </div>
+
+  <div id="runBottomBar" class="hidden-control">
+    <button id="orientationBtn">🧭</button>
+    <button id="recenterBtn">🎯</button>
+    <button id="finishRunBtn">🏁</button>
+    <button id="stopRunBtn" class="hidden-control">Arrêter la course</button>
+  </div>
+</div>
+
+<div id="screenSaved" class="screen screen-hidden">
+  <div class="saved-page">
+    <div class="saved-header">
+      <h2>Mes tracés</h2>
+      <button id="savedBackBtn">Retour</button>
+    </div>
+    <div id="savedRoutesPanel" class="hidden">
+      <h3>Mes parcours</h3>
+      <div id="savedRoutesList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="screenRun" class="screen screen-hidden">
+  <h2>Mode course</h2>
+  <p>Placeholder V0.10</p>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate-src.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
